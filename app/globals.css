@@ -1,0 +1,576 @@
+/* ─── Tailwind CSS ───────────────────────────────────────────── */
+@import "tailwindcss";
+
+
+/* ─── CSS Design Tokens ─────────────────────────────────────── */
+:root {
+  /* Brand Colors */
+  --revaa-purple:    #5046A8;
+  --revaa-purple-dk: #3D3582;
+  --revaa-purple-lt: #7B6FC4;
+  --revaa-lavgray:   #C4BCDC;
+
+  /* Warm Neutrals */
+  --revaa-ivory:   #F7F4EE;
+  --revaa-cream:   #F2EDE3;
+  --revaa-sand:    #E4DACE;
+  --revaa-stone:   #C8BBA8;
+  --revaa-taupe:   #8B7D6B;
+  --revaa-olive:   #6B6650;
+
+  /* Dark */
+  --revaa-walnut:   #1E140C;
+  --revaa-charcoal: #1A1814;
+  --revaa-graphite: #2E2B28;
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', 'Cormorant', Georgia, serif;
+  --font-sans:  'Satoshi', 'Inter', system-ui, sans-serif;
+
+  /* Spacing */
+  --section-gap: clamp(6rem, 12vw, 14rem);
+  --container-px: clamp(1.5rem, 6vw, 8rem);
+
+  /* Transitions */
+  --ease-luxury: cubic-bezier(0.25, 0.1, 0.0, 1.0);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-circ: cubic-bezier(0.85, 0, 0.15, 1);
+  --duration-slow: 900ms;
+  --duration-medium: 600ms;
+}
+
+/* ─── Base Reset ────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: auto; /* Lenis handles this */
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--revaa-ivory);
+  color: var(--revaa-charcoal);
+  overflow-x: hidden;
+  cursor: none; /* Custom cursor */
+}
+
+/* ─── Custom Cursor ─────────────────────────────────────────── */
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--revaa-charcoal);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: background 0.3s, transform 0.1s;
+  will-change: transform;
+}
+
+.cursor-ring {
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--revaa-charcoal);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s var(--ease-out-expo),
+              height 0.4s var(--ease-out-expo),
+              background 0.4s,
+              border-color 0.4s,
+              opacity 0.3s;
+  will-change: transform;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cursor-ring.is-hovering {
+  width: 80px;
+  height: 80px;
+  background: rgba(80, 70, 168, 0.08);
+  border-color: var(--revaa-purple);
+}
+
+.cursor-ring.cursor-view {
+  width: 90px;
+  height: 90px;
+  background: var(--revaa-purple);
+  border-color: var(--revaa-purple);
+}
+
+.cursor-ring.cursor-play {
+  width: 90px;
+  height: 90px;
+  background: var(--revaa-walnut);
+  border-color: var(--revaa-walnut);
+}
+
+.cursor-ring.cursor-dark {
+  border-color: rgba(255,255,255,0.6);
+}
+
+.cursor-dot.cursor-dark {
+  background: rgba(255,255,255,0.9);
+}
+
+.cursor-label {
+  color: white;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.cursor-ring.cursor-view .cursor-label,
+.cursor-ring.cursor-play .cursor-label {
+  opacity: 1;
+}
+
+/* ─── Typography ────────────────────────────────────────────── */
+.font-serif { font-family: var(--font-serif); }
+.font-sans  { font-family: var(--font-sans); }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+/* Editorial heading sizes */
+.display-xl {
+  font-size: clamp(3.5rem, 9vw, 10rem);
+  font-family: var(--font-serif);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.display-lg {
+  font-size: clamp(2.5rem, 6vw, 7rem);
+  font-family: var(--font-serif);
+  font-weight: 300;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+}
+
+.display-md {
+  font-size: clamp(2rem, 4.5vw, 5rem);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.display-sm {
+  font-size: clamp(1.5rem, 3vw, 3rem);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--revaa-taupe);
+}
+
+.body-lg {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.2vw, 1.2rem);
+  line-height: 1.75;
+  color: var(--revaa-taupe);
+}
+
+.body-sm {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--revaa-stone);
+}
+
+/* ─── Layout Utilities ──────────────────────────────────────── */
+.container-revaa {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding-inline: var(--container-px);
+}
+
+.section-padding {
+  padding-block: var(--section-gap);
+}
+
+/* ─── Horizontal Rule ───────────────────────────────────────── */
+.rule-thin {
+  width: 100%;
+  height: 1px;
+  background: var(--revaa-sand);
+}
+
+.rule-thin-dark {
+  width: 100%;
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+}
+
+/* ─── Button Styles ─────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2.5rem;
+  background: var(--revaa-purple);
+  color: white;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none;
+  cursor: none;
+  transition: transform 0.4s var(--ease-out-expo),
+              box-shadow 0.4s var(--ease-out-expo),
+              background 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--revaa-purple-dk);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease-out-expo);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 60px rgba(80, 70, 168, 0.3);
+}
+
+.btn-primary:hover::before {
+  transform: scaleX(1);
+}
+
+.btn-primary span {
+  position: relative;
+  z-index: 1;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 2rem;
+  border: 1.5px solid currentColor;
+  color: var(--revaa-charcoal);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: transparent;
+  cursor: none;
+  transition: background 0.4s var(--ease-out-expo),
+              color 0.3s,
+              transform 0.4s var(--ease-out-expo);
+}
+
+.btn-ghost:hover {
+  background: var(--revaa-charcoal);
+  color: var(--revaa-ivory);
+  transform: translateY(-2px);
+}
+
+/* ─── Image Reveal Mask ─────────────────────────────────────── */
+.img-reveal-wrapper {
+  overflow: hidden;
+  position: relative;
+}
+
+.img-reveal-wrapper img {
+  transform-origin: center;
+  will-change: transform;
+}
+
+/* ─── Clip Path Utilities ───────────────────────────────────── */
+.clip-reveal {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.2s var(--ease-out-expo);
+}
+
+.clip-reveal.in-view {
+  clip-path: inset(0 0% 0 0);
+}
+
+/* ─── Chapter Labels ────────────────────────────────────────── */
+.chapter-label {
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--revaa-stone);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.chapter-label::before {
+  content: '';
+  display: block;
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+}
+
+/* ─── Overflow Hidden Wrapper for Text Reveals ──────────────── */
+.overflow-clip {
+  overflow: hidden;
+  display: block;
+}
+
+/* ─── Horizontal Scroll Container ──────────────────────────── */
+.horizontal-track {
+  display: flex;
+  gap: 2rem;
+  will-change: transform;
+}
+
+/* ─── Custom Scrollbar ──────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--revaa-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--revaa-stone);
+  border-radius: 2px;
+}
+
+/* ─── Selection ─────────────────────────────────────────────── */
+::selection {
+  background: var(--revaa-purple);
+  color: white;
+}
+
+/* ─── Focus Visible ─────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--revaa-purple);
+  outline-offset: 4px;
+}
+
+/* ─── Smooth transitions for page load ─────────────────────── */
+.page-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* ─── Hero Slideshow ────────────────────────────────────────── */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+}
+
+.hero-slide.active {
+  opacity: 1;
+}
+
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: kenBurns 12s ease-in-out infinite alternate;
+}
+
+@keyframes kenBurns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.08); }
+}
+
+/* ─── Marquee ───────────────────────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee 40s linear infinite;
+  display: flex;
+  gap: 0;
+  width: max-content;
+}
+
+/* ─── Noise Overlay ─────────────────────────────────────────── */
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* ─── Blueprint Texture ─────────────────────────────────────── */
+.blueprint-bg {
+  background-color: var(--revaa-cream);
+  background-image:
+    linear-gradient(rgba(80, 70, 168, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(80, 70, 168, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ─── Progress Bar ──────────────────────────────────────────── */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--revaa-purple);
+  z-index: 100;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.1s linear;
+}
+
+/* ─── Form Floating Labels ──────────────────────────────────── */
+.form-field {
+  position: relative;
+}
+
+.form-field input,
+.form-field textarea,
+.form-field select {
+  width: 100%;
+  padding: 1.5rem 0 0.75rem;
+  border: none;
+  border-bottom: 1px solid var(--revaa-stone);
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--revaa-charcoal);
+  outline: none;
+  transition: border-color 0.3s;
+  cursor: text;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  border-bottom-color: var(--revaa-purple);
+}
+
+.form-field label {
+  position: absolute;
+  top: 1.5rem;
+  left: 0;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--revaa-stone);
+  letter-spacing: 0.05em;
+  pointer-events: none;
+  transition: all 0.3s var(--ease-out-expo);
+  transform-origin: left top;
+}
+
+.form-field input:focus ~ label,
+.form-field input:not(:placeholder-shown) ~ label,
+.form-field textarea:focus ~ label,
+.form-field textarea:not(:placeholder-shown) ~ label {
+  top: 0;
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--revaa-purple);
+}
+
+/* ─── Testimonial Quote ─────────────────────────────────────── */
+.quote-mark {
+  font-family: var(--font-serif);
+  font-size: 12rem;
+  line-height: 0.7;
+  color: var(--revaa-sand);
+  font-weight: 300;
+  user-select: none;
+}
+
+/* ─── Link Underline Animation ──────────────────────────────── */
+.link-underline {
+  position: relative;
+  text-decoration: none;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s var(--ease-out-expo);
+}
+
+.link-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ─── Video skeleton ────────────────────────────────────────── */
+.video-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--revaa-sand) 25%,
+    var(--revaa-stone) 50%,
+    var(--revaa-sand) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+/* ─── Mobile cursor off ─────────────────────────────────────── */
+@media (hover: none) {
+  body { cursor: auto; }
+  .cursor-dot, .cursor-ring { display: none; }
+}
+
+/* ─── Responsive tweaks ─────────────────────────────────────── */
+@media (max-width: 768px) {
+  :root {
+    --section-gap: clamp(4rem, 8vw, 6rem);
+    --container-px: 1.25rem;
+  }
+  .quote-mark { font-size: 6rem; }
+}
